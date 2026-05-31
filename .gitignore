@@ -216,3 +216,29 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ML models
+*.pkl
+*.joblib
+*.h5
+*.pt
+*.pth
+*.onnx
+/models/
+
+# Datasets (never commit raw data)
+/data/raw/
+/data/processed/
+
+# Experiment tracking
+mlruns/
+wandb/
+.mlflow/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Secrets
+.env
+*.key
+secrets/
