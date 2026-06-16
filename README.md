@@ -1,6 +1,8 @@
 # FraudGuard-AI
-FraudGuard AI is a next-generation, production-grade real-time fraud intelligence platform purpose-built for the Indian banking ecosystem. 
+
+FraudGuard AI is a next-generation, production-grade real-time fraud intelligence platform purpose-built for the Indian banking ecosystem.
 TABLE OF CONTENTS
+
 1. Executive Summary & Innovation Statement 3
 2. Problem Analysis & Gap Identification 4
 3. Solution Architecture — Five-Layer Design 5
@@ -104,7 +106,7 @@ Real-time Kafka ingestion
 
 Opaque ML scores No explanations → analyst distrust
 
-+ manual override
+- manual override
 
 45 min/alert review time Mistral-7B LLM narratives
 
@@ -386,16 +388,20 @@ Target F1 F1 > 0.91 on mule-account detection; Precision > 0.89; Recall > 0.93
 5.3 Mule Ring Detection Algorithm
 The following algorithm runs continuously on the Neo4j + GNN layer to detect emerging mule rings:
 MuleRingDetector(account_id, transaction_event):
+
 1. Retrieve 3-hop ego-network from Neo4j for account_id
 2. Apply GraphSAGE forward pass → node embeddings
 3. Compute subgraph structural features:
+
 - fan_out_ratio = out_degree / in_degree (last 60 min)
 - layering_velocity = (recv_time → send_time) median seconds
 - shared_device_count = |accounts sharing same device_id|
 - community_fraud_density = fraud_nodes / total_nodes in Louvain community
+
 4. GNN outputs mule_probability[account_id]
 5. If mule_probability > 0.75 AND (fan_out_ratio > 5 OR layering_velocity < 300s OR shared_device_count >
-3):
+   3):
+
 - Tag ring members via DFS traversal of suspicious subgraph
 - Assign ring_id, ring_type, ring_size
 - Escalate ALL ring members to CARA dashboard simultaneously
@@ -469,8 +475,7 @@ consistent with FATF Typology III smurfing.
 GRAPH EVIDENCE: Account is a confirmed member of Mule Ring MR-2026-4471 (ring size: 14 accounts, 3 banks). GraphSAGE
 mule probability: 0.91. All 14 ring members have received transfers from IP address block 103.47.x.x (VPN exit node, previously
 flagged in RBI Cyber Fraud database) within the last 4 hours.
-RECOMMENDED ACTION: BLOCK transaction. Freeze account pending investigation. Auto-generate STR under PMLA Section
-12. Notify NPCI. Flag all 13 co-ring members for review.
+RECOMMENDED ACTION: BLOCK transaction. Freeze account pending investigation. Auto-generate STR under PMLA Section 12. Notify NPCI. Flag all 13 co-ring members for review.
 CONFIDENCE: 94% — driven by: structuring pattern (SHAP +0.31), GNN ring membership (SHAP +0.28), RBI watchlist IP match
 (SHAP +0.19), dormant-account activation (SHAP +0.09).
 
@@ -680,7 +685,8 @@ Mule ring F1 > 0.88 GNN inference <
 DP guarantee: ε=1.0 verified
 
 Phase 4 LLM
-+ Dashboard
+
+- Dashboard
 
 7 • Mistral-7B QLoRA fine-tuning • vLLM serving deployment •
 FastAPI complete REST layer • React.js CARA dashboard • Alert
@@ -1034,3 +1040,5 @@ Transfor
 mer Flower FL
 Mistral-7
 B FastAPI React.js
+
+thank you
